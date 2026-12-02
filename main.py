@@ -2,6 +2,9 @@
 """The Seriously Upgraded Fried Rice Recipe — Kecap-Caramel Fried Rice (993 chars)."""
 import os
 
+# Maximum allowed length of the entry text, in characters.
+MAX_CHARS = 1000
+
 TEXT = (
     "Kecap-Caramel Fried Rice: sambal, crispy shallots, lacy egg. Sauce: 3 tbsp kecap manis, 1 tbsp soy, " +
     "1 tsp fish sauce, 1 tsp rice vinegar, 1 tbsp sambal. Protein: 150 g chicken thigh, 2 eggs. Veg: 80 g " +
@@ -17,9 +20,10 @@ TEXT = (
 )
 
 def main():
+    """Validate the recipe text and write it to entry.txt in the output directory."""
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    n = len(TEXT.encode("utf-8"))
-    assert 1 <= n <= 1000, f"length {n} outside 1-1000"
+    char_count = len(TEXT.encode("utf-8"))
+    assert 1 <= char_count <= MAX_CHARS, f"length {char_count} outside 1-{MAX_CHARS}"
     assert TEXT.strip(), "text is whitespace-only"
     assert TEXT == TEXT.strip(), "text must not start or end with whitespace"
     os.makedirs(out_dir, exist_ok=True)
@@ -27,7 +31,7 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
     os.chmod(path, 0o644)
-    print(f"wrote {n} chars to {path}")
+    print(f"wrote {char_count} chars to {path}")
 
 if __name__ == "__main__":
     main()
